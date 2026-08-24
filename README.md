@@ -78,6 +78,35 @@ x-api-scraper --app prod search users "openai"
 x-api-scraper --app prod trending tweets --country "United States" --topic "Sports" --content "NFL" --count 50
 ```
 
+### Post a tweet
+
+Write actions need a saved profile (cookie or `auth_token`) in addition to the API key. Preview first with `--dry-run`.
+
+```bash
+x-api-scraper auth profiles add --name founder --cookie "ct0=...; auth_token=..."
+x-api-scraper auth profiles use founder
+
+x-api-scraper --app prod --profile founder --dry-run tweet create --text "hello from cli"
+x-api-scraper --app prod --profile founder tweet create --text "hello from cli"
+x-api-scraper --app prod --profile founder tweet create --text "hello with image" --media-url "https://example.com/a.jpg"
+x-api-scraper --app prod --profile founder tweet create --text "replying" --reply-to "1900000000000000000"
+x-api-scraper --app prod --profile founder tweet quote --text "worth reading" --quote-url "https://x.com/user/status/123"
+```
+
+Local file upload is not supported. Use a public `--media-url`.
+
+### Send a DM
+
+`dm send` uses `POST /v3/twitter/send-dm`. Recipient can be a user id, handle, or existing group id (`g...`). `--media-url` and `--video-url` are mutually exclusive.
+
+```bash
+x-api-scraper --app prod --profile founder dm conversations
+x-api-scraper --app prod --profile founder dm history elonmusk --count 20
+x-api-scraper --app prod --profile founder --dry-run dm send elonmusk --text "hello from cli"
+x-api-scraper --app prod --profile founder dm send elonmusk --text "hello from cli"
+x-api-scraper --app prod --profile founder dm send elonmusk --text "see this" --media-url "https://example.com/a.jpg"
+```
+
 ### Publish Markdown as an X Article
 
 ```bash
@@ -230,6 +259,7 @@ Preview a request without sending it:
 ```bash
 x-api-scraper --app prod --dry-run users elonmusk sama
 x-api-scraper --app prod --profile founder --dry-run tweet create --text "hello"
+x-api-scraper --app prod --profile founder --dry-run dm send elonmusk --text "hello"
 x-api-scraper --app prod --profile founder --dry-run article publish-md ./article.md --title "Launch Notes"
 ```
 
@@ -262,9 +292,9 @@ x-api-scraper --app prod list subscribers 123456789    # List subscribers of a l
 # Twitter/X Articles & DMs
 x-api-scraper --app prod article markdown 123          # Get x article as Markdown
 x-api-scraper --app prod article lookup 123 456        # Batch lookup x articles
-x-api-scraper --app prod dm conversations              # List XChat conversations
-x-api-scraper --app prod dm history elonmusk           # Show XChat / DM history
-x-api-scraper --app prod dm send elonmusk --text "hi"  # Send an XChat / DM
+x-api-scraper --app prod --profile founder dm conversations              # List XChat conversations
+x-api-scraper --app prod --profile founder dm history elonmusk           # Show XChat / DM history
+x-api-scraper --app prod --profile founder dm send elonmusk --text "hi"  # Send an XChat / DM
  
 # Twitter/X Profile & Timeline
 x-api-scraper --app prod timeline user elonmusk        # Fetch user timeline page
@@ -312,6 +342,14 @@ Yes. Read requests require a TwexAPI API key passed with `--api-key`, `X_API_SCR
 ### Can x-api-scraper-cli perform write actions on X?
 
 Yes. Write actions such as tweeting, liking, following, updating a profile, sending DMs, creating lists, and publishing X Articles require a saved profile or explicit cookie/auth token. Use `--dry-run` first to preview the request.
+
+### Can x-api-scraper-cli post a tweet?
+
+Yes. Use `x-api-scraper --profile <name> tweet create --text "<content>"`. Optional flags: `--media-url`, `--reply-to`, `--community`, `--schedule`. Quote a tweet with `tweet quote --text <content> --quote-url <url>`.
+
+### Can x-api-scraper-cli send a DM?
+
+Yes. Use `x-api-scraper --profile <name> dm send <recipient> --text "<content>"`. Optional flags: `--media-url` or `--video-url` (not both). List threads with `dm conversations` and read a thread with `dm history <recipient>`.
 
 ### Can x-api-scraper-cli publish X Articles from Markdown?
 
