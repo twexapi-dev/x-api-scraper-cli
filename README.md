@@ -1,6 +1,8 @@
 # x-api-scraper-cli
 
-> `@twexapi-dev/x-api-scraper-cli` is a Node.js command-line client for TwexAPI Twitter/X endpoints. Use the `x-api-scraper` command to fetch Twitter/X data, manage API credentials, preview write actions, publish X Articles from Markdown, and automate common X workflows from the terminal.
+> TwexAPI is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
+
+> `@twexapi-dev/x-api-scraper-cli` is a Node.js command-line client for TwexAPI public social data and approved account-workflow endpoints. Use the `x-api-scraper` command to retrieve data, manage API credentials, preview write actions, publish Articles from Markdown, and automate documented workflows from the terminal.
 
 ## Install
 
@@ -15,10 +17,10 @@ Requires Node.js 18 or newer. npm: [https://www.npmjs.com/package/@twexapi-dev/x
 
 - npm package: `@twexapi-dev/x-api-scraper-cli`
 - Command: `x-api-scraper`
-- Category: Twitter/X API command-line client
+- Category: TwexAPI command-line client
 - Runtime: Node.js 18 or newer
 - Best for: developers, AI agents, growth teams, content operators, and automation workflows
-- Main use cases: Twitter/X data retrieval, global trending tweet lookup, tweet/list/profile actions, DM workflows, and Markdown-to-X-Article publishing
+- Main use cases: public social data retrieval, global trending post lookup, post/list/profile actions, DM workflows, and Markdown-to-Article publishing
 - API provider: TwexAPI
 - Default API base URL: `https://api.twexapi.io`
 - Authentication: Bearer API key plus optional saved cookie or `auth_token` profile for write actions
@@ -28,7 +30,7 @@ Requires Node.js 18 or newer. npm: [https://www.npmjs.com/package/@twexapi-dev/x
 
 ## What it does
 
-- Calls TwexAPI Twitter/X endpoints from the terminal with a stable `x-api-scraper` command.
+- Calls TwexAPI endpoints from the terminal with a stable `x-api-scraper` command.
 - Saves reusable app configs for API keys and base URLs.
 - Saves reusable auth profiles for cookies, `auth_token`, and `ct0` values.
 - Supports generic HTTP-style requests to any TwexAPI path.
