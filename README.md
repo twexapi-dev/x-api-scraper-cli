@@ -15,7 +15,7 @@ Requires Node.js 18 or newer. npm: [https://www.npmjs.com/package/@twexapi-dev/x
 
 - npm package: `@twexapi-dev/x-api-scraper-cli`
 - Command: `x-api-scraper`
-- Category: Twitter/X API command-line client
+- Category: TwexAPI command-line client
 - Runtime: Node.js 18 or newer
 - Best for: developers, AI agents, research teams, and automation workflows
 - Main use cases: Twitter/X profile lookup, tweet search, timelines, followers/following, lists, articles lookup, and global trending tweets
