@@ -6,10 +6,10 @@ import {
   findAllOptions,
   findOption,
   hasFlag,
-  normalizePath,
   printJson,
   readCountOption,
   requireCommandValue,
+  resolveRequestUrl,
   sanitizeForOutput,
 } from "./utils.js";
 import {
@@ -282,15 +282,14 @@ function articlePublishMdRequests(articleId, data) {
 
 function buildDryRunPreview(state, config, request) {
   const appState = resolveAppState(state, config);
-  const target = normalizePath(request.path);
-  const url = /^https?:\/\//i.test(target) ? target : `${appState.baseUrl}${target}`;
+  const { url, sendApiKey } = resolveRequestUrl(request.path, appState.baseUrl);
   const headers = {
     Accept: "application/json",
     ...state.headers,
     ...request.headers,
   };
 
-  if (appState.apiKey) {
+  if (appState.apiKey && sendApiKey) {
     headers.Authorization = `Bearer ${appState.apiKey}`;
   }
 

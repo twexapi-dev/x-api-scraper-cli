@@ -1,5 +1,5 @@
 import { resolveAppState } from "./config.js";
-import { exitWithError, normalizePath, printJson, sanitizeForOutput } from "./utils.js";
+import { exitWithError, printJson, resolveRequestUrl, sanitizeForOutput } from "./utils.js";
 
 export async function performRequest(state, config, request) {
   const appState = resolveAppState(state, config);
@@ -12,16 +12,19 @@ export async function performRequest(state, config, request) {
     exitWithError("Missing API key.", guidance);
   }
 
-  const target = normalizePath(request.path);
-  const url = /^https?:\/\//i.test(target) ? target : `${appState.baseUrl}${target}`;
+  const { url, sendApiKey } = resolveRequestUrl(request.path, appState.baseUrl);
   const headers = {
     Accept: "application/json",
     ...state.headers,
     ...request.headers,
   };
 
-  if (appState.apiKey) {
+  if (appState.apiKey && sendApiKey) {
     headers.Authorization = `Bearer ${appState.apiKey}`;
+  } else if (appState.apiKey) {
+    console.error(
+      `Not sending the API key to ${new URL(url).origin}: it is not the configured API origin (${appState.baseUrl}).`,
+    );
   }
 
   let body;

@@ -1,13 +1,14 @@
 ---
 name: x-api-scraper-cli
-description: Use this skill when the task should be done through the x-api-scraper command-line client, including installing the CLI, configuring an API key, previewing requests, and fetching Twitter/X data through convenience commands or raw paths.
+description: Read-only. Use this skill to fetch public Twitter/X data (profiles, tweet search, timelines, followers, following, lists, articles lookup, trending tweets) through the x-api-scraper command-line client with a TwexAPI API key, including installing the CLI, configuring the key and previewing requests with --dry-run.
+allowed-tools: Bash(x-api-scraper:*) Bash(node ./bin/x-api-scraper.js:*) Bash(npm install -g @twexapi-dev/x-api-scraper-cli)
 ---
 
 # x-api-scraper-cli
 
 Use this skill when the task should be completed by running `x-api-scraper` commands instead of re-implementing request logic by hand.
 
-Public docs for this skill focus on API-key read workflows: fetch, search, profile, and timeline.
+This skill is read-only: it fetches public X (Twitter) data with a TwexAPI API key and never changes anything on an X account. Follow the read-only rule below.
 
 ## Use this skill when
 
@@ -95,10 +96,18 @@ x-api-scraper /twitter/elonmusk/about
 x-api-scraper -X POST -d '["elonmusk","sama"]' /twitter/users
 ```
 
-## Safety and execution rules
+## Read-only rule
+
+- Only run these read commands: `users`, `about`, `search tweets|users|hashtags|cashtags`, `followers` (including `followers verified`), `following`, `timeline user`, `tweet lookup|thread|replies`, `community search|get|members|tweets|search-tweets`, `list search|members|subscribers`, `article markdown|lookup` and `trending tweets`, plus `auth apps`, `config` and `--help`.
+- Never run `tweet create|quote|like|bookmark|retweet`, `user follow|unfollow`, `list create`, `profile update`, `article publish-md` or any `dm` command. If the user asks for one, say that this skill is read-only and stop.
+- Never create, use or ask for cookies, `auth_token`, `ct0` or `auth profiles`. The only credential this skill handles is the TwexAPI API key.
+- With the generic path form, only call read endpoints and never use `-X DELETE`, `PUT` or `PATCH`. `-X POST` is allowed only for these read endpoints, which take a JSON body: `/twitter/users`, `/twitter/tweets/lookup`, `/twitter/advanced_search/page`, `/twitter/community/search`, `/twitter/community/search-tweets`, `/twitter/list/search`, `/x/article` and `/v3/twitter/users/followers|following|verified-followers`.
+- Never call these write or private paths: `/twitter/tweets/create`, `/twitter/tweets/quote`, `/twitter/tweets/<id>/like|retweet|bookmark`, `/twitter/user/follow`, `/twitter/list/create`, `/twitter/profile`, `/twitter/<auth_token>/cookie`, `/x/articles/draft`, `/x/article/<id>/title|cover|content|publish`, or any DM path (`/v2/dm/...`, `/v3/twitter/conversations`, `/v3/twitter/dm-history`, `/v3/twitter/dm-media`, `/v3/twitter/send-dm`).
+- Only send requests to the configured TwexAPI base URL (`https://api.twexapi.io` by default). Since 0.1.4 the CLI refuses to attach the API key to any other origin; do not work around that.
+
+## Execution rules
 
 - Put global options such as `--app`, `--api-key`, and `--dry-run` before the command.
-- Prefer read workflows documented here; do not treat account-session write flows as the default path.
 - The CLI masks secrets in config output and dry-run previews, but still avoid echoing raw credentials back to the user.
 
 ## Recommended test flow

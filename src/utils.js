@@ -151,3 +151,20 @@ export function normalizePath(requestPath) {
 
   return requestPath.startsWith("/") ? requestPath : `/${requestPath}`;
 }
+
+// Resolves a request path against the configured base URL. The API key may only go to the
+// configured API origin: an absolute URL on any other host must not receive it.
+export function resolveRequestUrl(requestPath, baseUrl) {
+  const target = normalizePath(requestPath);
+  if (!/^https?:\/\//i.test(target)) {
+    return { url: `${baseUrl}${target}`, sendApiKey: true };
+  }
+
+  let sendApiKey = false;
+  try {
+    sendApiKey = new URL(target).origin === new URL(baseUrl).origin;
+  } catch {
+    sendApiKey = false;
+  }
+  return { url: target, sendApiKey };
+}
